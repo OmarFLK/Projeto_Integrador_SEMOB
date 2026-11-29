@@ -1,3 +1,4 @@
+import '../icons/semob_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
@@ -186,7 +187,7 @@ class _ModuleTabsState extends State<ModuleTabs> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(
+                                    SemobIcon(
                                       item.icon,
                                       size: 17,
                                       color: isSelected

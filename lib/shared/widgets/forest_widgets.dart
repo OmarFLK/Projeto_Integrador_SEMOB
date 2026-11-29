@@ -1,3 +1,4 @@
+import '../icons/semob_icon.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
@@ -310,7 +311,7 @@ class SemobEmptyState extends StatelessWidget {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, color: context.palette.muted, size: 34),
+        SemobIcon(icon, color: context.palette.muted, size: 34),
         const SizedBox(height: 12),
         Text(
           message,

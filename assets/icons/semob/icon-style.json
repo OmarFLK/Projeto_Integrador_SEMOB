@@ -1,0 +1,42 @@
+{
+  "name": "semob-forest-outline",
+  "grid": 24,
+  "live": 20,
+  "paint": "stroke",
+  "stroke": {"width": 1.8, "linecap": "round", "linejoin": "round"},
+  "radius": {"outer": 3, "inner": 1.5},
+  "prefix": "semob-icon",
+  "tones": {"ink": {"fallbackOpacity": 1}, "wash": {"fallbackOpacity": 0.14}},
+  "palette": {
+    "light": {
+      "default": {"ink": "#58644F", "wash": "#58644F1F"},
+      "hover": {"ink": "#17281E", "wash": "#17281E1F"},
+      "active": {"ink": "#365B35", "wash": "#365B3524"},
+      "disabled": {"ink": "#78957570", "wash": "#78957514"}
+    },
+    "dark": {
+      "default": {"ink": "#C7CBB8", "wash": "#C7CBB81F"},
+      "hover": {"ink": "#E5E8CE", "wash": "#E5E8CE1F"},
+      "active": {"ink": "#CBEA65", "wash": "#CBEA6524"},
+      "disabled": {"ink": "#6B7F6799", "wash": "#6B7F6714"}
+    }
+  },
+  "sizes": [16, 20, 24, 32],
+  "darkMode": "class",
+  "darkSelector": ["[data-theme=\"dark\"]"],
+  "rendering": "geometricPrecision",
+  "primaryCheck": true,
+  "context": {
+    "font": "Noto Sans, Segoe UI, sans-serif", "radius": 22,
+    "brand": "#365B35", "onBrand": "#E5E8CE",
+    "surface": "#FAFBEF", "sidebar": "#F0F2E5", "text": "#17281E", "border": "#D4DCC4",
+    "surfaceDark": "#223C2D", "sidebarDark": "#0F1F17", "textDark": "#E5E8CE", "borderDark": "#36503C"
+  },
+  "rationale": [
+    {"decision": "Grade 24 e traço 1,8", "because": "Peso óptico próximo aos Material outlined usados no menu, em 16 e 20 px.", "source": "lib/shared/shell/navigation_model.dart:26; lib/shared/shell/app_shell.dart:660"},
+    {"decision": "Cantos 3 e terminais arredondados", "because": "Cards com raio 22 e navegação com raio 14 pedem geometrias suaves.", "source": "lib/core/theme/design_tokens.dart:4; lib/shared/shell/app_shell.dart:653"},
+    {"decision": "Forest, sálvia e lima por estado", "because": "Preserva os tokens dos temas e a seleção lima da navegação escura.", "source": "lib/core/theme/app_colors.dart:4; lib/shared/shell/app_shell.dart:662"},
+    {"decision": "Contorno principal e massa secundária suave", "because": "Combina com superfícies de vidro; a silhueta continua legível sem o preenchimento.", "source": "lib/shared/widgets/forest_widgets.dart:62; lib/shared/widgets/page_components.dart:197"},
+    {"decision": "Doze ícones de domínio; controles genéricos mantidos", "because": "Amostra inicial de oito aprovada pelo usuário; extensão para anomalias, insights, relatórios e acessos.", "source": "lib/shared/shell/navigation_model.dart:26; aprovação da amostra nesta sessão"}
+  ]
+}

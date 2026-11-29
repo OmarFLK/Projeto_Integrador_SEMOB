@@ -1,0 +1,132 @@
+{
+  "name": "semob-forest-icons",
+  "style": "semob-forest-outline",
+  "framework": "svg",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "overview",
+      "label": "Visão geral",
+      "group": "navigation",
+      "tags": [
+        "dashboard",
+        "indicadores"
+      ],
+      "component": "OverviewIcon"
+    },
+    {
+      "name": "service-performance",
+      "label": "Desempenho",
+      "group": "operation",
+      "tags": [
+        "operacao",
+        "indicador"
+      ],
+      "component": "ServicePerformanceIcon"
+    },
+    {
+      "name": "journey",
+      "label": "Viagens",
+      "group": "operation",
+      "tags": [
+        "viagem",
+        "percurso"
+      ],
+      "component": "JourneyIcon"
+    },
+    {
+      "name": "line-network",
+      "label": "Linhas",
+      "group": "operation",
+      "tags": [
+        "linha",
+        "rede"
+      ],
+      "component": "LineNetworkIcon"
+    },
+    {
+      "name": "fleet",
+      "label": "Frota",
+      "group": "operation",
+      "tags": [
+        "onibus",
+        "veiculo"
+      ],
+      "component": "FleetIcon"
+    },
+    {
+      "name": "passengers",
+      "label": "Passageiros",
+      "group": "passengers",
+      "tags": [
+        "pessoas",
+        "demanda"
+      ],
+      "component": "PassengersIcon"
+    },
+    {
+      "name": "finance",
+      "label": "Financeiro",
+      "group": "financial",
+      "tags": [
+        "carteira",
+        "receita"
+      ],
+      "component": "FinanceIcon"
+    },
+    {
+      "name": "assistant",
+      "label": "Assistente IA",
+      "group": "intelligence",
+      "tags": [
+        "chat",
+        "conhecimento",
+        "rag"
+      ],
+      "component": "AssistantIcon"
+    },
+    {
+      "name": "anomalies",
+      "label": "Anomalias",
+      "group": "intelligence",
+      "tags": [
+        "alerta",
+        "desvio",
+        "diagnostico"
+      ],
+      "component": "AnomaliesIcon"
+    },
+    {
+      "name": "insights",
+      "label": "Insights",
+      "group": "intelligence",
+      "tags": [
+        "ideia",
+        "interpretacao"
+      ],
+      "component": "InsightsIcon"
+    },
+    {
+      "name": "reports",
+      "label": "Relatórios e dados",
+      "group": "data",
+      "tags": [
+        "relatorio",
+        "documento",
+        "indicadores"
+      ],
+      "component": "ReportsIcon"
+    },
+    {
+      "name": "access-requests",
+      "label": "Solicitações de acesso",
+      "group": "administration",
+      "tags": [
+        "identidade",
+        "solicitacao",
+        "acesso"
+      ],
+      "component": "AccessRequestsIcon"
+    }
+  ]
+}

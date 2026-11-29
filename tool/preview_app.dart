@@ -1,25 +1,35 @@
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 import 'package:dio/dio.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:semob_dashboard/app.dart';
 import 'package:semob_dashboard/services/api_client.dart';
+import 'package:semob_dashboard/features/users/presentation/profile_photo_picker.dart';
 
 const previewEmail = 'demo@semob.local';
 const previewPassword = 'SemobDemo2026!';
 
 /// This entry point is never imported by lib/main.dart. The HTTP adapter below
 /// serves every request in memory and has no fallback to a network adapter.
-Widget createPreviewApp({PreviewAdapter? adapter}) {
+Widget createPreviewApp({
+  PreviewAdapter? adapter,
+  Future<XFile?> Function()? photoPicker,
+}) {
   final memory = adapter ?? PreviewAdapter();
   final dio = Dio(BaseOptions(baseUrl: 'http://semob-preview.invalid/api/v1/'));
   final client = ApiClient(http: dio);
   // ApiClient installs a browser adapter on web: replace it afterwards, too.
   dio.httpClientAdapter = memory;
   return ProviderScope(
-    overrides: [apiClientProvider.overrideWithValue(client)],
+    overrides: [
+      apiClientProvider.overrideWithValue(client),
+      if (photoPicker != null)
+        profilePhotoPickerProvider.overrideWithValue(photoPicker),
+    ],
     child: Directionality(
       textDirection: TextDirection.ltr,
       child: Column(
@@ -59,6 +69,8 @@ Widget createPreviewApp({PreviewAdapter? adapter}) {
 
 class PreviewAdapter implements HttpClientAdapter {
   bool signedIn = false;
+  Uint8List? avatarBytes;
+  int _avatarRevision = 0;
   final preferences = <String, dynamic>{
     'theme': 'dark',
     'compact': false,
@@ -134,6 +146,63 @@ class PreviewAdapter implements HttpClientAdapter {
     }
     if (!signedIn) {
       return json({'message': 'Entre com o usuário de demonstração.'}, 401);
+    }
+    if (path == 'auth/avatar') {
+      if (options.method == 'GET') {
+        return avatarBytes == null
+            ? json({'message': 'Foto de perfil não cadastrada.'}, 404)
+            : ResponseBody.fromBytes(
+                avatarBytes!,
+                200,
+                headers: {
+                  Headers.contentTypeHeader: ['image/png'],
+                },
+              );
+      }
+      if (options.method == 'DELETE') {
+        avatarBytes = null;
+        user.remove('avatarVersion');
+        return json(user);
+      }
+      if (options.method == 'PUT') {
+        ui.Codec? codec;
+        ui.Image? image;
+        try {
+          final bytes = base64Decode(body['content'] as String);
+          if (bytes.length > 1536 * 1024 || bytes.length < 8) {
+            throw const FormatException();
+          }
+          final png =
+              bytes[0] == 137 &&
+              bytes[1] == 80 &&
+              bytes[2] == 78 &&
+              bytes[3] == 71;
+          final jpeg = bytes[0] == 255 && bytes[1] == 216 && bytes[2] == 255;
+          if (!png && !jpeg) throw const FormatException();
+          codec = await ui.instantiateImageCodec(bytes);
+          if (codec.frameCount != 1) throw const FormatException();
+          image = (await codec.getNextFrame()).image;
+          if (image.width < 16 ||
+              image.height < 16 ||
+              image.width > 4096 ||
+              image.height > 4096) {
+            throw const FormatException();
+          }
+          avatarBytes = (await image.toByteData(
+            format: ui.ImageByteFormat.png,
+          ))!.buffer.asUint8List();
+          user['avatarVersion'] = 'preview-${++_avatarRevision}';
+          return json(user);
+        } catch (_) {
+          return json({
+            'message':
+                'Escolha uma imagem PNG ou JPG válida, de até 1,5 MB e 4096 × 4096 pixels.',
+          }, 400);
+        } finally {
+          image?.dispose();
+          codec?.dispose();
+        }
+      }
     }
     if (path == 'preferences') {
       if (options.method == 'PUT') {

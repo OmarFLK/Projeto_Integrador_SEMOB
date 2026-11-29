@@ -1,3 +1,4 @@
+import '../icons/semob_icon.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -138,7 +139,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                 for (final e in g.children)
                   ListTile(
                     selected: e.matches(path),
-                    leading: Icon(e.icon),
+                    leading: SemobIcon(e.icon),
                     title: Text(e.label),
                     onTap: () {
                       Navigator.pop(sheet);
@@ -147,7 +148,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                   ),
               ],
               ListTile(
-                leading: const Icon(Icons.logout),
+                leading: const SemobIcon(Icons.logout),
                 title: const Text('Sair'),
                 onTap: () {
                   Navigator.pop(sheet);
@@ -174,7 +175,7 @@ class _AppShellState extends ConsumerState<AppShell> {
             IconButton(
               tooltip: 'Abrir navegação',
               onPressed: showMenu,
-              icon: const Icon(Icons.menu_rounded),
+              icon: const SemobIcon(Icons.menu_rounded),
             ),
           Expanded(
             child: Column(
@@ -209,7 +210,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                 '/access-requests',
                 '/help',
               ].contains(path)) ...[
-            Icon(
+            SemobIcon(
               Icons.calendar_today_outlined,
               size: 14,
               color: context.palette.muted,
@@ -223,7 +224,7 @@ class _AppShellState extends ConsumerState<AppShell> {
             IconButton(
               tooltip: 'Atualizar dados',
               onPressed: () => refreshData(ref),
-              icon: const Icon(Icons.refresh_rounded, size: 20),
+              icon: const SemobIcon(Icons.refresh_rounded, size: 20),
             ),
           ],
           IconButton(
@@ -231,7 +232,7 @@ class _AppShellState extends ConsumerState<AppShell> {
             onPressed: () => savePreference({
               'theme': context.palette.isDark ? 'light' : 'dark',
             }),
-            icon: Icon(
+            icon: SemobIcon(
               context.palette.isDark
                   ? Icons.light_mode_outlined
                   : Icons.dark_mode_outlined,
@@ -324,7 +325,7 @@ class _AppShellState extends ConsumerState<AppShell> {
           destinations: [
             for (final e in direct)
               NavigationDestination(
-                icon: Icon(e.icon),
+                icon: SemobIcon(e.icon),
                 label: switch (e.path) {
                   '/dashboard' => 'Início',
                   '/operation' => 'Operação',
@@ -333,7 +334,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                 },
               ),
             const NavigationDestination(
-              icon: Icon(Icons.grid_view_rounded),
+              icon: SemobIcon(Icons.grid_view_rounded),
               label: 'Mais',
             ),
           ],
@@ -458,7 +459,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                                       onPressed: () => savePreference({
                                         'sidebarPinned': !pinned,
                                       }),
-                                      icon: Icon(
+                                      icon: SemobIcon(
                                         pinned
                                             ? Icons.push_pin
                                             : Icons.push_pin_outlined,
@@ -572,7 +573,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                                       ),
                                       child: const Row(
                                         children: [
-                                          Icon(
+                                          SemobIcon(
                                             Icons.eco_outlined,
                                             color: AppColors.lime,
                                             size: 19,
@@ -657,7 +658,7 @@ class _NavTile extends StatelessWidget {
                 ? MainAxisAlignment.start
                 : MainAxisAlignment.center,
             children: [
-              Icon(
+              SemobIcon(
                 icon,
                 color: active ? AppColors.lime : AppColors.softSage,
                 size: child ? 16 : 20,
@@ -676,7 +677,7 @@ class _NavTile extends StatelessWidget {
                   ),
                 ),
                 if (hasChildren)
-                  Icon(
+                  SemobIcon(
                     expanded
                         ? Icons.keyboard_arrow_up
                         : Icons.keyboard_arrow_down,

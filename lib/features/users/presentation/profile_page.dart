@@ -11,6 +11,7 @@ import '../../../shared/widgets/account_layout.dart';
 import '../../../shared/widgets/page_components.dart';
 import '../../../shared/widgets/user_avatar.dart';
 import '../../auth/presentation/auth_controller.dart';
+import 'profile_photo_picker.dart';
 
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
@@ -78,19 +79,11 @@ class _ProfileState extends ConsumerState<ProfilePage> {
 
   Future<void> photo({bool remove = false}) async {
     if (photoBusy) return;
+    setState(() => photoBusy = true);
     try {
       XFile? file;
       if (!remove) {
-        file = await openFile(
-          acceptedTypeGroups: const [
-            XTypeGroup(
-              label: 'Fotos PNG ou JPG',
-              extensions: ['png', 'jpg', 'jpeg'],
-              mimeTypes: ['image/png', 'image/jpeg'],
-              uniformTypeIdentifiers: ['public.png', 'public.jpeg'],
-            ),
-          ],
-        );
+        file = await ref.read(profilePhotoPickerProvider)();
         if (file == null || !mounted) return;
         if (await file.length() > 1536 * 1024) {
           if (mounted) notice('Escolha uma foto de até 1,5 MB.');
@@ -98,7 +91,6 @@ class _ProfileState extends ConsumerState<ProfilePage> {
         }
       }
       if (!mounted) return;
-      setState(() => photoBusy = true);
       final dio = ref.read(apiClientProvider).dio;
       final result = remove
           ? await dio.delete<Map<String, dynamic>>('auth/avatar')
@@ -303,7 +295,47 @@ class _ProfileState extends ConsumerState<ProfilePage> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                UserAvatar(user: user, radius: 38),
+                Semantics(
+                  label: 'Alterar foto de perfil',
+                  button: true,
+                  child: Tooltip(
+                    message: 'Alterar foto de perfil',
+                    child: InkWell(
+                      key: const Key('profile_avatar_edit'),
+                      onTap: photoBusy ? null : () => photo(),
+                      customBorder: const CircleBorder(),
+                      child: SizedBox.square(
+                        dimension: 80,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            UserAvatar(user: user, radius: 38),
+                            if (photoBusy)
+                              const Positioned.fill(
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            else
+                              Positioned(
+                                right: 0,
+                                bottom: 0,
+                                child: CircleAvatar(
+                                  radius: 13,
+                                  backgroundColor: context.palette.green,
+                                  child: Icon(
+                                    Icons.add_a_photo_outlined,
+                                    size: 14,
+                                    color: context.palette.surface,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
                 const SizedBox(width: 20),
                 Expanded(
                   child: Column(
@@ -320,11 +352,14 @@ class _ProfileState extends ConsumerState<ProfilePage> {
                             label: Text(
                               photoBusy
                                   ? 'Atualizando...'
-                                  : 'Escolher do computador',
+                                  : user.avatarVersion == null
+                                  ? 'Adicionar foto'
+                                  : 'Trocar foto',
                             ),
                           ),
                           if (user.avatarVersion != null)
                             TextButton(
+                              key: const Key('profile_photo_remove'),
                               onPressed: photoBusy
                                   ? null
                                   : () => photo(remove: true),

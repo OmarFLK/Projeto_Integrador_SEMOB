@@ -1,3 +1,4 @@
+import '../icons/semob_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -196,7 +197,7 @@ class MetricCard extends StatelessWidget {
                   color: context.palette.greenLight,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(icon, color: context.palette.green, size: 20),
+                child: SemobIcon(icon, color: context.palette.green, size: 20),
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -356,7 +357,7 @@ class SectionCard extends StatelessWidget {
                       child is AnalyticsStackedBarChart))
                 IconButton(
                   tooltip: 'Ampliar gráfico',
-                  icon: const Icon(Icons.open_in_full_rounded, size: 16),
+                  icon: const SemobIcon(Icons.open_in_full_rounded, size: 16),
                   onPressed: () => showDialog<void>(
                     context: context,
                     builder: (dialog) => Dialog(
@@ -382,7 +383,7 @@ class SectionCard extends StatelessWidget {
                                     IconButton(
                                       tooltip: 'Fechar gráfico',
                                       onPressed: () => Navigator.pop(dialog),
-                                      icon: const Icon(Icons.close),
+                                      icon: const SemobIcon(Icons.close),
                                     ),
                                   ],
                                 ),
@@ -469,7 +470,7 @@ class DataSourceNote extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
+          SemobIcon(
             provisional ? Icons.info_outline : Icons.storage_outlined,
             color: provisional ? context.palette.amber : context.palette.blue,
             size: 17,
@@ -556,7 +557,7 @@ class AsyncContent<T> extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
+              SemobIcon(
                 Icons.cloud_off_outlined,
                 color: context.palette.red,
                 size: 32,
