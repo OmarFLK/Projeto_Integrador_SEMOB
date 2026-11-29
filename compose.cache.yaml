@@ -1,0 +1,19 @@
+# Optional local cache: docker compose -f compose.yaml -f compose.cache.yaml up --build
+services:
+  cache:
+    image: valkey/valkey:8-alpine
+    command: ['valkey-server', '--maxmemory', '128mb', '--maxmemory-policy', 'allkeys-lru', '--save', '', '--appendonly', 'no']
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    environment:
+      CACHE_ENABLED: 'true'
+      REDIS_URL: redis://cache:6379
+      CACHE_PREFIX: semob:development
+      CACHE_TIMEOUT_MS: '250'
+    depends_on:
+      cache:
+        condition: service_healthy

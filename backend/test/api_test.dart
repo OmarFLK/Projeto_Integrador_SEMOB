@@ -376,7 +376,7 @@ void main() {
     },
   );
   test(
-    'external IA API receives scoped aggregates and server credential',
+    'external IA API receives minimal dates and server credential',
     () async {
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       final requests = <Map<String, dynamic>>[];
@@ -420,6 +420,8 @@ void main() {
         expect(result['assistant'], 'cmob');
         expect(jsonEncode(result), isNot(contains('test-external-key')));
         expect(requests.single['context']['period'], '2026-08');
+        expect(requests.single['context'].containsKey('coverage'), false);
+        expect(requests.single['context'].containsKey('insights'), false);
         expect(requests.single.containsKey('user'), false);
         expect(requests.single['user_id'], adminId);
         expect(requests.single['conversation_id'], 'presentation-chat');
@@ -460,6 +462,55 @@ void main() {
         )).statusCode,
         503,
       );
+    },
+  );
+  test(
+    'scope refusal and clarification return before dashboard context retrieval',
+    () async {
+      for (final kind in ['out_of_scope', 'clarification']) {
+        final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+        server.listen((request) async {
+          final payload =
+              jsonDecode(await utf8.decoder.bind(request).join()) as Map;
+          expect((payload['context'] as Map).containsKey('coverage'), false);
+          request.response.headers.contentType = ContentType.json;
+          request.response.write(
+            jsonEncode({
+              'answer': kind == 'out_of_scope'
+                  ? 'Atendo o trabalho no portal SEMOB.'
+                  : 'Qual indicador você quer analisar?',
+              'assistant': 'cmob',
+              'kind': kind,
+              'sources': <String>[],
+            }),
+          );
+          await request.response.close();
+        });
+        try {
+          api = SemobApi(
+            _NoAssistantContext(store),
+            auth,
+            aiUrl: 'http://127.0.0.1:${server.port}/chat',
+            aiKey: 'test-external-key',
+          );
+          final response = await call(
+            'POST',
+            '/api/v1/assistant',
+            body: {
+              'message': 'Pedido de teste',
+              'filters': {'period': '2026-08'},
+            },
+          );
+          expect(response.statusCode, 200);
+          final result = await object(response);
+          expect(result['kind'], kind);
+          expect(result['sources'], isEmpty);
+          expect(result['context']['period'], '2026-08');
+        } finally {
+          await server.close(force: true);
+          api = SemobApi(DataService(store), auth);
+        }
+      }
     },
   );
   test(
@@ -553,4 +604,11 @@ void main() {
       }
     },
   );
+}
+
+class _NoAssistantContext extends DataService {
+  _NoAssistantContext(super.store);
+  @override
+  Future<Document> assistantContext(Map<String, String> query) async =>
+      throw StateError('Blocked request attempted to retrieve dashboard data');
 }

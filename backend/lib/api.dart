@@ -734,12 +734,13 @@ class SemobApi {
     };
     _validateQuery(query);
     final prefs = await auth.preferences(user['id'] as String);
-    final context = prefs['aiUseContext'] == true
-        ? await data.assistantContext(query)
-        : <String, dynamic>{
-            'period': await data.period(query),
-            'sources': <String>[],
-          };
+    // The provider classifies scope before its own retrieval. Send only dates
+    // here; dashboard aggregates are not trusted RAG evidence in MAUA_IA.
+    final minimalContext = <String, dynamic>{
+      'period': await data.period(query),
+      if (prefs['aiUseContext'] == true) 'filters': query,
+      'sources': <String>[],
+    };
     try {
       final response = await _post(
         aiUrl!,
@@ -749,7 +750,7 @@ class SemobApi {
           // Never accept a client-supplied user_id or forward a session token.
           'user_id': user['id'],
           'conversation_id': conversationId,
-          'context': context,
+          'context': minimalContext,
           'preferences': {...aiPreferences(prefs), 'assistant': 'rag'},
         },
         key: aiKey,
@@ -768,6 +769,12 @@ class SemobApi {
           'A IA respondeu sem fontes em formato válido.',
         );
       }
+      final blocked =
+          response['kind'] == 'out_of_scope' ||
+          response['kind'] == 'clarification';
+      final context = blocked || prefs['aiUseContext'] != true
+          ? minimalContext
+          : await data.assistantContext(query);
       await auth.log(user['id'] as String, 'assistant.request', {
         'period': context['period'],
       });

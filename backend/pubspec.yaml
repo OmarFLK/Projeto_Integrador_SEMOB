@@ -16,6 +16,7 @@ dependencies:
   path: ^1.9.1
   pdf: ^3.13.1
   postgres: ^3.5.20
+  redis: ^4.1.0
   sembast: ^3.9.0
   shelf: ^1.4.2
   shelf_router: ^1.1.4

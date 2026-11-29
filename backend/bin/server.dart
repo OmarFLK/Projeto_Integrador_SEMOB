@@ -6,6 +6,8 @@ import 'package:semob_backend/auth_store.dart';
 import 'package:semob_backend/data_service.dart';
 import 'package:semob_backend/dataset_importer.dart';
 import 'package:semob_backend/document_store.dart';
+import 'package:semob_backend/cached_document_store.dart';
+import 'package:semob_backend/json_cache.dart';
 
 Future<void> main() async {
   final env = Platform.environment;
@@ -64,11 +66,33 @@ Future<void> main() async {
     });
   }
   final mongo = setting('SEMOB_MONGODB_URI');
-  final DocumentStore store = mongo == null
+  final DocumentStore origin = mongo == null
       ? await LocalDocumentStore.open(
           env['SEMOB_DOCUMENT_DATABASE'] ?? 'data/transport.sembast',
         )
       : await MongoDocumentStore.open(mongo);
+  final cacheEnabled = env['CACHE_ENABLED'] == 'true';
+  if (cacheEnabled && setting('REDIS_URL') == null) {
+    throw StateError('Configure REDIS_URL para habilitar CACHE_ENABLED.');
+  }
+  final DocumentStore store = cacheEnabled
+      ? CachedDocumentStore(
+          origin,
+          RedisJsonCache(
+            setting('REDIS_URL')!,
+            prefix:
+                setting('CACHE_PREFIX') ??
+                'semob:${production ? 'production' : 'development'}',
+            timeout: Duration(
+              milliseconds:
+                  (int.tryParse(env['CACHE_TIMEOUT_MS'] ?? '250') ?? 250).clamp(
+                    10,
+                    2000,
+                  ),
+            ),
+          ),
+        )
+      : origin;
   if ((await store.generation()).isEmpty) {
     final archive = File(
       env['SEMOB_DATA_ARCHIVE'] ?? 'data/semob_transport_reports.zip',
