@@ -110,6 +110,7 @@ docker compose up --build
 
 A API usa PostgreSQL/Neon para usuários e MongoDB para transporte, sem disco persistente no Render. O Compose fornece os dois bancos localmente. Configure `SEMOB_AI_URL` com a rota exata da IA existente; a comunicação é backend → backend. O Neon da IA permanece separado do banco SEMOB.
 
+
 ## Equipe
 
 | Integrante | RA | Papel registrado no projeto |
