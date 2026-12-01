@@ -117,7 +117,7 @@ A API usa PostgreSQL/Neon para usuários e MongoDB para transporte, sem disco pe
 | Omar Abdalah Halada Saliba | 25.11749-0 | Desenvolvedor |
 | Bernardo Cassiano Putini da Costa | 25.11766-4 | Desenvolvedor |
 | Andrey Salomão Almeida | 25.11761-5 | Product Owner |
-| Enzo Pizzoni de Sette | 25.00467-2 | Scrum Master |
+| Enzo Pizzoni de Sette | 25.00467-2 | Scrum-Master |
 | Lucas Hideaki Tomita | 25.00969-7 | Desenvolvedor |
 
 Projeto Integrador — TTI206 Desenvolvimento Multiplataformas · 2026.
