@@ -105,7 +105,7 @@ Siga [TUTORIAL_DEPLOY.md](TUTORIAL_DEPLOY.md) para publicar **Neon + Atlas + Ren
 
 ```powershell
 # Preencha os segredos de .env antes de executar. Nenhum recurso externo é contratado.
-docker compose up --build.
+docker compose up --build
 ```
 
 A API usa PostgreSQL/Neon para usuários e MongoDB para transporte, sem disco persistente no Render. O Compose fornece os dois bancos localmente. Configure `SEMOB_AI_URL` com a rota exata da IA existente; a comunicação é backend → backend. O Neon da IA permanece separado do banco SEMOB.
@@ -118,7 +118,7 @@ A API usa PostgreSQL/Neon para usuários e MongoDB para transporte, sem disco pe
 | Omar Abdalah Halada Saliba | 25.11749-0 | Desenvolvedor |
 | Bernardo Cassiano Putini da Costa | 25.11766-4 | Desenvolvedor |
 | Andrey Salomão Almeida | 25.11761-5 | Product Owner |
-| Enzo Pizzoni de Sette | 25.00467-2 | Scrum-Master |
+| Enzo Pizzoni de Sette | 25.00467-2 | Scrum Master |
 | Lucas Hideaki Tomita | 25.00969-7 | Desenvolvedor |
 
 Projeto Integrador — TTI206 Desenvolvimento Multiplataformas · 2026.
